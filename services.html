@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="servicesApp">
+<head>
+    <meta charset="UTF-8">
+    <title>Our Services | MyCompany</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- AngularJS -->
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+
+    <style>
+        body {
+            background: #f8f9fa;
+        }
+        .hero {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+        }
+        .service-card {
+            border: none;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+        }
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+        }
+        .icon {
+            font-size: 40px;
+            color: #0d6efd;
+        }
+    </style>
+</head>
+
+<body ng-controller="ServicesController">
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top"
+     style="background: linear-gradient(90deg,#0f2027,#203a43,#2c5364);">
+    <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">MyCompany</a>
+        <button class="navbar-toggler" data-bs-toggle="collapse" data-bs-target="#menu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div id="menu" class="collapse navbar-collapse">
+            <ul class="navbar-nav ms-auto">
+                <li class="nav-item"><a class="nav-link" href="index.html#home">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                <li class="nav-item"><a class="nav-link active" href="services.html">Services</a></li>
+                <li class="nav-item"><a class="nav-link" href="testimonials.html">testimonials</a></li>
+                <li class="nav-item"><a class="nav-link" href="signup.html">Sign Up</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero mt-5">
+    <h1 class="fw-bold">Our Services</h1>
+    <p class="lead mt-3">{{intro}}</p>
+</section>
+
+<!-- Services Section -->
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            <div class="col-md-4" ng-repeat="service in services">
+                <div class="card service-card shadow h-100">
+                    <div class="card-body text-center">
+                        <div class="icon mb-3">⚙️</div>
+                        <h4 class="fw-bold">{{service.name}}</h4>
+                        <p class="text-muted">{{service.desc}}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Choose Us -->
+<section class="bg-primary text-white py-5">
+    <div class="container text-center">
+        <h2 class="fw-bold mb-3">Why Choose Us?</h2>
+        <p class="lead">
+            Quality, innovation, and customer satisfaction are our top priorities.
+        </p>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-dark text-white text-center py-3">
+    <p class="mb-0">© 2026 MyCompany. All Rights Reserved.</p>
+</footer>
+
+<!-- Bootstrap JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!-- AngularJS Script -->
+<script>
+var app = angular.module("servicesApp", []);
+
+app.controller("ServicesController", function ($scope) {
+
+    $scope.intro =
+        "We offer a wide range of digital services to help your business grow.";
+
+    $scope.services = [
+        {
+            name: "Web Design",
+            desc: "Modern, responsive, and user-friendly website designs."
+        },
+        {
+            name: "Web Development",
+            desc: "Dynamic and scalable web applications using AngularJS."
+        },
+        {
+            name: "SEO Optimization",
+            desc: "Improve your website visibility on search engines."
+        },
+        {
+            name: "E-Commerce Solutions",
+            desc: "Custom online stores with secure payment integration."
+        },
+        {
+            name: "UI/UX Design",
+            desc: "Beautiful and intuitive user experience designs."
+        },
+        {
+            name: "Maintenance & Support",
+            desc: "Ongoing support and maintenance for your applications."
+        }
+    ];
+});
+</script>
+
+</body>
+</html>
